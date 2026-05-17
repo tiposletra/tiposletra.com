@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fancy Text Generator - Stylish Text Tool</title>
+  <meta name="description" content="Generate stylish fancy text instantly with our free fancy text generator tool. Copy and paste cool stylish fonts for Instagram, Facebook, WhatsApp, gaming names, and more." />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: Arial, sans-serif;
+      background:#0f172a;
+      color:#fff;
+      line-height:1.6;
+    }
+
+    a{
+      color:#60a5fa;
+      text-decoration:none;
+    }
+
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    header{
+      background:#111827;
+      padding:18px 0;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      position:sticky;
+      top:0;
+      z-index:999;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+      color:#fff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:20px;
+    }
+
+    .nav-links a{
+      color:#d1d5db;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#fff;
+    }
+
+    .hero{
+      padding:70px 0 40px;
+      text-align:center;
+    }
+
+    .hero h1{
+      font-size:42px;
+      margin-bottom:18px;
+    }
+
+    .hero p{
+      max-width:850px;
+      margin:auto;
+      color:#cbd5e1;
+      font-size:17px;
+    }
+
+    .tool-box{
+      background:#111827;
+      margin-top:40px;
+      padding:30px;
+      border-radius:16px;
+      box-shadow:0 0 20px rgba(0,0,0,0.3);
+    }
+
+    textarea{
+      width:100%;
+      min-height:120px;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      resize:vertical;
+      font-size:18px;
+      outline:none;
+      background:#1e293b;
+      color:#fff;
+    }
+
+    .output{
+      margin-top:25px;
+    }
+
+    .style-item{
+      background:#1e293b;
+      padding:16px;
+      border-radius:12px;
+      margin-bottom:15px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .style-text{
+      font-size:22px;
+      word-break:break-word;
+      flex:1;
+    }
+
+    .copy-btn{
+      background:#2563eb;
+      border:none;
+      color:#fff;
+      padding:10px 18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:15px;
+      font-weight:bold;
+    }
+
+    .copy-btn:hover{
+      background:#1d4ed8;
+    }
+
+    footer{
+      margin-top:60px;
+      background:#111827;
+      padding:25px 0;
+      text-align:center;
+      color:#9ca3af;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:32px;
+      }
+
+      .style-item{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .copy-btn{
+        width:100%;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">FancyText</div>
+
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Generator</a>
+        <a href="#">Stylish Names</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+
+      <h1>Fancy Text Generator</h1>
+
+      <p>
+        Generate cool and stylish text instantly using our free fancy text generator tool. Create unique fonts for Instagram bios, gaming names, WhatsApp messages, Facebook posts, and more. You can also explore more stylish fonts on
+        <a href="https://tiposletra.com/" target="_blank" rel="noopener">fancy text stylish text</a> websites for additional font styles.
+      </p>
+
+      <div class="tool-box">
+
+        <textarea id="inputText" placeholder="Type your text here..."></textarea>
+
+        <div class="output" id="output"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Fancy Text Generator - All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const fonts = [
+      {
+        name: "Bold",
+        map: {
+          a:"𝗮",b:"𝗯",c:"𝗰",d:"𝗱",e:"𝗲",f:"𝗳",g:"𝗴",h:"𝗵",i:"𝗶",j:"𝗷",k:"𝗸",l:"𝗹",m:"𝗺",
+          n:"𝗻",o:"𝗼",p:"𝗽",q:"𝗾",r:"𝗿",s:"𝘀",t:"𝘁",u:"𝘂",v:"𝘃",w:"𝘄",x:"𝘅",y:"𝘆",z:"𝘇"
+        }
+      },
+      {
+        name: "Italic",
+        map: {
+          a:"𝘢",b:"𝘣",c:"𝘤",d:"𝘥",e:"𝘦",f:"𝘧",g:"𝘨",h:"𝘩",i:"𝘪",j:"𝘫",k:"𝘬",l:"𝘭",m:"𝘮",
+          n:"𝘯",o:"𝘰",p:"𝘱",q:"𝘲",r:"𝘳",s:"𝘴",t:"𝘵",u:"𝘶",v:"𝘷",w:"𝘸",x:"𝘹",y:"𝘺",z:"𝘻"
+        }
+      },
+      {
+        name: "Script",
+        map: {
+          a:"𝒶",b:"𝒷",c:"𝒸",d:"𝒹",e:"ℯ",f:"𝒻",g:"ℊ",h:"𝒽",i:"𝒾",j:"𝒿",k:"𝓀",l:"𝓁",m:"𝓂",
+          n:"𝓃",o:"ℴ",p:"𝓅",q:"𝓆",r:"𝓇",s:"𝓈",t:"𝓉",u:"𝓊",v:"𝓋",w:"𝓌",x:"𝓍",y:"𝓎",z:"𝓏"
+        }
+      },
+      {
+        name: "Double",
+        map: {
+          a:"𝕒",b:"𝕓",c:"𝕔",d:"𝕕",e:"𝕖",f:"𝕗",g:"𝕘",h:"𝕙",i:"𝕚",j:"𝕛",k:"𝕜",l:"𝕝",m:"𝕞",
+          n:"𝕟",o:"𝕠",p:"𝕡",q:"𝕢",r:"𝕣",s:"𝕤",t:"𝕥",u:"𝕦",v:"𝕧",w:"𝕨",x:"𝕩",y:"𝕪",z:"𝕫"
+        }
+      },
+      {
+        name: "Bubble",
+        map: {
+          a:"ⓐ",b:"ⓑ",c:"ⓒ",d:"ⓓ",e:"ⓔ",f:"ⓕ",g:"ⓖ",h:"ⓗ",i:"ⓘ",j:"ⓙ",k:"ⓚ",l:"ⓛ",m:"ⓜ",
+          n:"ⓝ",o:"ⓞ",p:"ⓟ",q:"ⓠ",r:"ⓡ",s:"ⓢ",t:"ⓣ",u:"ⓤ",v:"ⓥ",w:"ⓦ",x:"ⓧ",y:"ⓨ",z:"ⓩ"
+        }
+      },
+      {
+        name: "Square",
+        map: {
+          a:"🄰",b:"🄱",c:"🄲",d:"🄳",e:"🄴",f:"🄵",g:"🄶",h:"🄷",i:"🄸",j:"🄹",k:"🄺",l:"🄻",m:"🄼",
+          n:"🄽",o:"🄾",p:"🄿",q:"🅀",r:"🅁",s:"🅂",t:"🅃",u:"🅄",v:"🅅",w:"🅆",x:"🅇",y:"🅈",z:"🅉"
+        }
+      }
+    ];
+
+    const input = document.getElementById("inputText");
+    const output = document.getElementById("output");
+
+    function convertText(text, map){
+      return text.split("").map(char=>{
+        const lower = char.toLowerCase();
+        return map[lower] || char;
+      }).join("");
+    }
+
+    function generateStyles(){
+      const text = input.value || "Fancy Text";
+
+      output.innerHTML = "";
+
+      fonts.forEach(font=>{
+
+        const converted = convertText(text, font.map);
+
+        const div = document.createElement("div");
+        div.className = "style-item";
+
+        div.innerHTML = `
+          <div class="style-text">${converted}</div>
+          <button class="copy-btn">Copy</button>
+        `;
+
+        const btn = div.querySelector(".copy-btn");
+
+        btn.addEventListener("click", ()=>{
+          navigator.clipboard.writeText(converted);
+          btn.innerText = "Copied!";
+          setTimeout(()=>{
+            btn.innerText = "Copy";
+          },1500);
+        });
+
+        output.appendChild(div);
+      });
+    }
+
+    input.addEventListener("input", generateStyles);
+
+    generateStyles();
+  </script>
+
+</body>
+</html>
